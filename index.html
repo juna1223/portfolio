@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김준하 | 치기공과 포트폴리오</title>
+  <style>
+    /* ==========================================================================
+       1. 디자인 토큰 및 기본 스타일 (Design Tokens & Reset)
+       - 외부 라이브러리 없이 순수 CSS로 정밀하고 깔끔한 의료·기술 톤 구현
+       ========================================================================== */
+    :root {
+      --color-primary: #2C3E50;        /* 주색: 다크 슬레이트 */
+      --color-primary-dark: #1E2B37;   /* 진한 슬레이트 (호버/강조) */
+      --color-primary-light: #3D566E;  /* 밝은 슬레이트 */
+      --color-sub: #F4F6F7;            /* 보조색: 쿨 그레이 */
+      --color-surface: #FFFFFF;        /* 카드 및 배경 화이트 */
+      --color-accent: #3B7A9E;         /* 메디컬 포인트 블루-그레이 */
+      --color-text: #1F2933;           /* 본문 진한 텍스트 */
+      --color-text-muted: #52606D;     /* 보조 설명 텍스트 */
+      --color-border: #DCE3E8;         /* 깔끔한 구분선 */
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(44, 62, 80, 0.06);
+      --shadow-md: 0 8px 24px rgba(44, 62, 80, 0.09);
+      --shadow-lg: 0 16px 40px rgba(44, 62, 80, 0.16);
+      --nav-height: 68px;
+      --transition: 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: var(--nav-height);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", sans-serif;
+      color: var(--color-text);
+      background-color: var(--color-surface);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 공통 섹션 스타일 */
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background-color: var(--color-sub);
+    }
+
+    .section-header {
+      margin-bottom: 42px;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 1.875rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin-top: 10px;
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ==========================================================================
+       2. 상단 고정 내비게이션 바 (Sticky Navigation)
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background-color: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .navbar-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      transition: color var(--transition), background-color var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--color-primary);
+      background-color: var(--color-sub);
+    }
+
+    /* 모바일 햄버거 버튼 */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primary);
+      transition: background-color var(--transition);
+    }
+
+    .menu-toggle:hover {
+      background-color: var(--color-sub);
+    }
+
+    /* ==========================================================================
+       3. 헤더 / 히어로 섹션 (Header / Hero)
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(155deg, var(--color-primary) 0%, #1F2F3E 100%);
+      color: #FFFFFF;
+      padding: 96px 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 배경의 미세한 정밀 그리드 패턴 */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background-color: rgba(244, 246, 247, 0.14);
+      border: 1px solid rgba(244, 246, 247, 0.25);
+      color: var(--color-sub);
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #7FD1B9;
+    }
+
+    .hero-name {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: rgba(244, 246, 247, 0.9);
+      line-height: 1.75;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: var(--radius-sm);
+      font-size: 0.975rem;
+      font-weight: 700;
+      transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-light {
+      background-color: #FFFFFF;
+      color: var(--color-primary);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-light:hover {
+      background-color: var(--color-sub);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background-color: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(244, 246, 247, 0.45);
+    }
+
+    .btn-outline-light:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       4. 소개 섹션 (About)
+       ========================================================================== */
+    .about-bio {
+      background-color: var(--color-sub);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .about-bio p {
+      font-size: 1.05rem;
+      color: var(--color-text);
+      max-width: 760px;
+      margin: 0 auto;
+      line-height: 1.85;
+    }
+
+    .about-bio p + p {
+      margin-top: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .keyword-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .keyword-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .keyword-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary-light);
+    }
+
+    .keyword-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--color-sub);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .keyword-card h3 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .keyword-card p {
+      font-size: 0.9375rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* ==========================================================================
+       5. 프로젝트 갤러리 (Projects)
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .project-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #EDF2F5;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #FFFFFF;
+    }
+
+    .project-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background-color: #1E2B37;
+      display: block;
+    }
+
+    /* 이미지가 아직 없을 때 깨진 아이콘 대신 표시되는 깔끔한 대체 안내 영역 */
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #EDF2F5 0%, #E1E8ED 100%);
+      color: var(--color-primary);
+    }
+
+    .img-fallback-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .img-fallback-path {
+      font-size: 0.8125rem;
+      color: var(--color-text-muted);
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+    }
+
+    .project-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      background-color: var(--color-sub);
+      border: 1px solid var(--color-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .project-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .project-ai-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      margin-bottom: 22px;
+      flex: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 14px;
+      border-top: 1px solid var(--color-sub);
+    }
+
+    .btn-detail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background-color var(--transition), transform var(--transition);
+    }
+
+    .btn-detail:hover {
+      background-color: var(--color-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       6. 스킬 섹션 (Skills)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--color-sub);
+    }
+
+    .skill-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .skill-card-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--color-primary);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background-color: var(--color-sub);
+      border: 1px solid var(--color-border);
+      color: var(--color-primary);
+      font-size: 0.925rem;
+      font-weight: 600;
+      transition: background-color var(--transition), border-color var(--transition);
+    }
+
+    .chip:hover {
+      background-color: #E7EEF2;
+      border-color: var(--color-primary-light);
+    }
+
+    /* ==========================================================================
+       7. 연락처 섹션 (Contact - 개인정보 제외, 공개 가능 항목만 구성)
+       ========================================================================== */
+    .contact-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background-color: var(--color-sub);
+      border: 1px solid var(--color-border);
+      flex-wrap: wrap;
+    }
+
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-border);
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      word-break: break-all;
+    }
+
+    .contact-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-size: 0.875rem;
+      font-weight: 700;
+      transition: background-color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .contact-action:hover {
+      background-color: var(--color-primary-dark);
+    }
+
+    .contact-privacy-note {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--color-sub);
+      border-left: 3px solid var(--color-primary);
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       8. 푸터 (Footer - 과제 필수 AI 표기 문구 포함)
+       ========================================================================== */
+    .footer {
+      background-color: var(--color-primary);
+      color: rgba(244, 246, 247, 0.88);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-ai-notice {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: #FFFFFF;
+      margin-bottom: 10px;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: rgba(244, 246, 247, 0.68);
+    }
+
+    /* ==========================================================================
+       9. 프로젝트 상세 모달 (Modal) & 복사 알림 토스트 (Toast)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background-color: rgba(30, 43, 55, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--color-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      line-height: 1;
+      transition: background-color var(--transition);
+    }
+
+    .modal-close:hover {
+      background-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .modal-body {
+      padding: 24px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .modal-meta {
+      display: inline-block;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      background-color: var(--color-sub);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .modal-summary {
+      font-size: 0.975rem;
+      color: var(--color-text);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .modal-points-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .modal-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background-color: var(--color-sub);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--color-border);
+    }
+
+    .modal-points li {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .modal-points li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* 이메일 복사 알림 토스트 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--color-primary-dark);
+      color: #FFFFFF;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 300;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       10. 반응형 미디어 쿼리 (Tablet & Mobile)
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .section {
+        padding: 60px 0;
+      }
+
+      .section-title {
+        font-size: 1.55rem;
+      }
+
+      /* 모바일 내비게이션 드롭다운 */
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background-color: #FFFFFF;
+        border-bottom: 1px solid var(--color-border);
+        box-shadow: var(--shadow-md);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 20px 18px;
+        display: none;
+      }
+
+      .nav-links.is-open {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 14px;
+        font-size: 1rem;
+      }
+
+      .hero {
+        padding: 72px 0 64px;
+      }
+
+      .hero-name {
+        font-size: 2.25rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.025rem;
+      }
+
+      .about-bio {
+        padding: 24px 20px;
+      }
+
+      .keyword-grid,
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 24px 18px;
+      }
+
+      .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-action {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 상단 고정 내비게이션 -->
+  <nav class="navbar" aria-label="주요 메뉴">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand">
+        <span class="brand-mark" aria-hidden="true">JH</span>
+        <span>김준하 포트폴리오</span>
+      </a>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="메뉴 열기"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#projects">프로젝트</a></li>
+        <li><a href="#skills">스킬</a></li>
+        <li><a href="#contact">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 1. 헤더 / 히어로 섹션 -->
+  <header id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        <span>치기공과 1학년</span>
+      </div>
+      <h1 class="hero-name">김준하</h1>
+      <p class="hero-subtitle">
+        정밀한 치기공 기술과 AI 도구를 결합해 소통하는 치기공과 1학년입니다.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-light">프로젝트 보러가기</a>
+        <a href="#about" class="btn btn-outline-light">소개 살펴보기</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 소개 섹션 -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">소개</h2>
+          <p class="section-desc">정확한 전공 기초 위에 AI의 창의적인 표현력을 더해가고 있습니다.</p>
+        </div>
+
+        <div class="about-bio">
+          <p>
+            안녕하세요, <strong>치기공과 1학년 김준하</strong>입니다.
+            전공 기초 실습과 실습실 안전 수칙을 차근차근 익히며 치기공학의 기본기를 다지고 있습니다.
+          </p>
+          <p>
+            이번 학기에는 다양한 AI 도구를 활용해 전공 관련 발표 PPT와 치기공 실습실 주의사항 영상을 직접 기획하고 제작했습니다.
+          </p>
+        </div>
+
+        <div class="keyword-grid">
+          <article class="keyword-card">
+            <div class="keyword-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="12" y1="3" x2="12" y2="6"></line>
+                <line x1="12" y1="18" x2="12" y2="21"></line>
+                <line x1="3" y1="12" x2="6" y2="12"></line>
+                <line x1="18" y1="12" x2="21" y2="12"></line>
+              </svg>
+            </div>
+            <h3>정밀한 기초 실습</h3>
+            <p>치아 형태와 보철물 제작의 기본 원리를 이해하고, 꼼꼼한 손기술과 정확도를 기르고 있습니다.</p>
+          </article>
+
+          <article class="keyword-card">
+            <div class="keyword-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3>안전한 실습 환경</h3>
+            <p>치기공 실습실 장비와 재료의 특성을 정확히 파악하고, 안전 수칙을 최우선으로 실천합니다.</p>
+          </article>
+
+          <article class="keyword-card">
+            <div class="keyword-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <h3>AI 창의적 활용</h3>
+            <p>생성형 AI를 활용해 복잡한 전공 지식을 직관적인 PPT와 영상 콘텐츠로 재구성합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 프로젝트 갤러리 섹션 -->
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Projects</span>
+          <h2 class="section-title">프로젝트 갤러리</h2>
+          <p class="section-desc">이번 학기 AI 도구와 함께 직접 기획하고 제작한 대표 결과물입니다.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- 프로젝트 1 -->
+          <article class="project-card">
+            <div class="project-thumb" data-fallback-title="미국 치기공소의 3D 프린터 도입 추이 PPT" data-fallback-path="images/work1.png">
+              <img
+                src="images/work1.png"
+                alt="미국 치기공소의 3D 프린터 도입 추이 PPT"
+                onerror="handleImageError(this)"
+              >
+            </div>
+            <div class="project-body">
+              <div class="project-tags" aria-label="주차 및 사용 AI 도구">
+                <span class="project-tag">4주차</span>
+                <span class="project-tag">Claude</span>
+                <span class="project-tag">Perplexity</span>
+              </div>
+              <h3 class="project-title">미국 치기공소의 3D 프린터 도입 추이 PPT</h3>
+              <p class="project-ai-desc">
+                <strong>4주차 · Claude, Perplexity 활용</strong><br>
+                Perplexity로 미국 치기공소의 3D 프린터 도입 현황 자료를 조사하고, Claude로 발표 구조와 핵심 내용을 정리해 제작한 프레젠테이션입니다.
+              </p>
+              <div class="project-footer">
+                <button type="button" class="btn-detail" data-project="work1">
+                  <span>자세히 보기</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- 프로젝트 2 -->
+          <article class="project-card">
+            <div class="project-thumb">
+              <video
+                src="images/promo.mp4"
+                controls
+                playsinline
+                preload="metadata"
+                aria-label="치기공 실습실 주의사항 영상"
+              >
+                브라우저가 HTML5 비디오 재생을 지원하지 않습니다. (파일 경로: images/promo.mp4)
+              </video>
+            </div>
+            <div class="project-body">
+              <div class="project-tags" aria-label="사용 AI 도구">
+                <span class="project-tag">Gemini</span>
+                <span class="project-tag">CapCut</span>
+                <span class="project-tag">Suno</span>
+              </div>
+              <h3 class="project-title">치기공 실습실 주의사항 영상</h3>
+              <p class="project-ai-desc">
+                <strong>Gemini, CapCut, Suno 활용</strong><br>
+                Gemini로 실습실 안전 수칙 대본을 기획하고, Suno로 음원을 만든 뒤 CapCut으로 편집해 완성한 실습실 안전 안내 영상입니다.
+              </p>
+              <div class="project-footer">
+                <button type="button" class="btn-detail" data-project="work2">
+                  <span>자세히 보기</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 스킬 섹션 -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Skills</span>
+          <h2 class="section-title">스킬 및 활용 도구</h2>
+          <p class="section-desc">치기공 전공 기초 역량과 콘텐츠 제작에 활용하는 AI 도구입니다.</p>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+              </div>
+              <h3>전공 분야</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">치기공 기초 실습</li>
+              <li class="chip">보철물 제작 기초 이해</li>
+              <li class="chip">실습실 안전 관리</li>
+            </ul>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-card-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <h3>활용 AI 도구</h3>
+            </div>
+            <ul class="chip-list">
+              <li class="chip">Claude (문서·기획)</li>
+              <li class="chip">Perplexity (자료 조사)</li>
+              <li class="chip">Gemini (아이디어·코드)</li>
+              <li class="chip">CapCut (영상 편집)</li>
+              <li class="chip">Suno (배경음악 생성)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 연락처 섹션 -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Contact</span>
+          <h2 class="section-title">연락처</h2>
+          <p class="section-desc">포트폴리오와 프로젝트에 대해 궁금한 점이 있다면 아래 채널로 편하게 연락해 주세요.</p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-list">
+            <div class="contact-item">
+              <div class="contact-info">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </div>
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-value">https://github.com/아이디</span>
+                </div>
+              </div>
+              <a
+                href="https://github.com/아이디"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-action"
+              >
+                GitHub 방문하기
+              </a>
+            </div>
+          </div>
+          <p class="contact-privacy-note">
+            개인정보 보호를 위해 학번, 전화번호, 집 주소, 생년월일 등 민감한 정보는 공개하지 않습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. 푸터 -->
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-ai-notice">
+        이 사이트의 글과 작품은 AI 도구의 도움으로 만들고 직접 다듬었습니다
+      </p>
+      <p class="footer-copy">© 2026 김준하. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 프로젝트 상세 설명 모달 -->
+  <div
+    class="modal-backdrop"
+    id="projectModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">프로젝트 상세</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="창 닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <span class="modal-meta" id="modalCategory">카테고리</span>
+        <p class="modal-summary" id="modalSummary"></p>
+        <p class="modal-points-title">주요 제작 내용</p>
+        <ul class="modal-points" id="modalPoints"></ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="modalConfirmBtn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 이메일 복사 알림 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       1. 이미지 로드 실패 시 깔끔한 안내 박스로 대체 (onerror 핸들러)
+       ========================================================================== */
+    function handleImageError(imgEl) {
+      try {
+        const container = imgEl.parentElement;
+        if (!container) return;
+
+        const title = container.getAttribute('data-fallback-title') || '프로젝트 이미지';
+        const path = container.getAttribute('data-fallback-path') || '';
+
+        container.innerHTML =
+          '<div class="img-fallback">' +
+            '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>' +
+              '<circle cx="8.5" cy="8.5" r="1.5"></circle>' +
+              '<polyline points="21 15 16 10 5 21"></polyline>' +
+            '</svg>' +
+            '<span class="img-fallback-title">' + title + '</span>' +
+            '<span class="img-fallback-path">' + path + '</span>' +
+          '</div>';
+      } catch (err) {
+        console.error('이미지 대체 처리 중 오류:', err);
+      }
+    }
+
+    /* ==========================================================================
+       2. 모바일 내비게이션 토글
+       ========================================================================== */
+    (function initMobileMenu() {
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (!menuToggle || !navLinks) return;
+
+      menuToggle.addEventListener('click', function () {
+        const isOpen = navLinks.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+      });
+
+      // 메뉴 항목 클릭 시 모바일 드롭다운 자동 닫기
+      navLinks.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navLinks.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', '메뉴 열기');
+        });
+      });
+    })();
+
+    /* ==========================================================================
+       3. 프로젝트 상세 모달 (순수 JS)
+       ========================================================================== */
+    (function initProjectModal() {
+      const projectData = {
+        work1: {
+          title: '미국 치기공소의 3D 프린터 도입 추이 PPT',
+          category: '4주차 · Claude, Perplexity 활용',
+          summary:
+            'Perplexity로 미국 치기공소의 3D 프린터 도입 현황 자료를 조사하고, Claude로 발표 구조와 핵심 내용을 정리해 제작한 프레젠테이션입니다.',
+          points: [
+            'Perplexity를 활용해 미국 치기공소 3D 프린터 도입 추이 관련 최신 자료 조사',
+            'Claude로 발표 흐름과 슬라이드별 핵심 메시지를 논리적으로 구조화',
+            '전공 발표에 맞춰 깔끔하고 한눈에 들어오는 시각 자료로 완성'
+          ]
+        },
+        work2: {
+          title: '치기공 실습실 주의사항 영상',
+          category: '안전 안내 영상 · Gemini, CapCut, Suno 활용',
+          summary:
+            'Gemini로 실습실 안전 수칙 대본을 기획하고, Suno로 음원을 만든 뒤 CapCut으로 편집해 완성한 실습실 안전 안내 영상입니다.',
+          points: [
+            'Gemini를 활용해 치기공 실습실 장비 안전 수칙과 보호구 착용 대본 기획',
+            'Suno로 영상 분위기에 어울리는 음원 제작',
+            'CapCut으로 자막, 장면 전환, 음향을 편집해 전달력 강화'
+          ]
+        }
+      };
+
+      const modal = document.getElementById('projectModal');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalPoints = document.getElementById('modalPoints');
+      const closeBtn = document.getElementById('modalCloseBtn');
+      const confirmBtn = document.getElementById('modalConfirmBtn');
+
+      if (!modal) return;
+
+      function openModal(key) {
+        const data = projectData[key];
+        if (!data) return;
+
+        modalTitle.textContent = data.title;
+        modalCategory.textContent = data.category;
+        modalSummary.textContent = data.summary;
+
+        modalPoints.innerHTML = '';
+        data.points.forEach(function (point) {
+          const li = document.createElement('li');
+          li.textContent = point;
+          modalPoints.appendChild(li);
+        });
+
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.btn-detail').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openModal(btn.getAttribute('data-project'));
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (confirmBtn) confirmBtn.addEventListener('click', closeModal);
+
+      // 배경 클릭 시 닫기
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      // ESC 키로 닫기
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+          closeModal();
+        }
+      });
+    })();
+
+    /* ==========================================================================
+       4. 이메일 주소 복사 버튼 + 토스트 알림 (alert 미사용)
+       ========================================================================== */
+    (function initEmailCopy() {
+      const copyBtn = document.getElementById('copyEmailBtn');
+      const emailEl = document.getElementById('emailAddress');
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      if (!copyBtn || !emailEl || !toastEl) return;
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-visible');
+        }, 2400);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        const emailText = emailEl.textContent.trim();
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailText;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.left = '-9999px';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, 99999);
+
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+
+          if (copied) {
+            showToast('이메일 주소가 복사되었습니다.');
+          } else {
+            showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+          }
+        } catch (err) {
+          console.error('클립보드 복사 오류:', err);
+          showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
